@@ -1,0 +1,22 @@
+{
+  "name": "ireportweb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editor visual de JRXML para o JasperReports 4.0.0 do SankhyaOm, entregue como dashboard HTML5",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"testes/*.test.mjs\"",
+    "empacotar": "node ferramentas/empacotar.mjs",
+    "dev": "node ferramentas/servidor-dev.mjs",
+    "formatar": "prettier --write .",
+    "conferir-formato": "prettier --check ."
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.8.15",
+    "prettier": "^3.9.6"
+  }
+}

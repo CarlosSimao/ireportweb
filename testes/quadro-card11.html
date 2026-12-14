@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Editor completo num iframe dos testes do card 11 (outro carregamento, mesma origem): igual ao dev.html, mais o
+     contrato de documentos em window.documentos para o teste agir dentro do quadro. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>iReportWeb: quadro dos testes</title>
+    <script src="/index/app/tema.js"></script>
+    <link rel="stylesheet" href="/index/app/base.css" />
+    <script type="module">
+      import '/index/app/principal.js';
+      import { documentos } from '/index/app/nucleo/documentos.js';
+      window.documentos = documentos;
+    </script>
+  </head>
+  <body></body>
+</html>

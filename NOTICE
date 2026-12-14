@@ -1,0 +1,19 @@
+iReportWeb
+Copyright (c) 2026 Carlos Simão do Nascimento
+Licenciado sob a licença MIT (arquivo LICENSE), exceto os itens de terceiros abaixo.
+
+Componentes de terceiros incluídos neste repositório
+====================================================
+
+JasperReports 4.0.0 (esquemas XML)
+  Arquivos: testes/xsd/jasperreport.xsd, testes/xsd/jasperreport-dtd-compat.xsd e testes/xsd/components.xsd
+  Origem: cópias sem alteração dos esquemas contidos no jar do JasperReports 4.0.0.
+  Copyright (C) 2001 - 2011 Jaspersoft Corporation. Todos os direitos reservados.
+  Licença: GNU Lesser General Public License, versão 3: LICENSES/LGPL-3.0.txt, que complementa a GNU General
+  Public License, versão 3: LICENSES/GPL-3.0.txt (https://www.gnu.org/licenses/lgpl-3.0.html).
+  O arquivo index/app/nucleo/esquema-jr400.js é gerado a partir desses esquemas (ferramentas/gerar-esquema.mjs)
+  e descreve os mesmos elementos e atributos; por derivar deles, segue a mesma licença LGPL v3 (o cabeçalho do
+  arquivo, que vai no iReportWeb.zip, diz isso).
+
+JasperReports, iReport e Jaspersoft são marcas de seus respectivos titulares. Sankhya e SankhyaOm são marcas de seus
+respectivos titulares; este projeto não é afiliado nem endossado por eles.

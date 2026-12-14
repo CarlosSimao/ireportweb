@@ -1,0 +1,475 @@
+@charset "UTF-8";
+/* Tokens de tema, layout das áreas e componentes comuns (DESENHO.md 2.2 e 2.9). Cada área traz o próprio ui/*.css. */
+
+:root,
+[data-theme='escuro'] {
+  color-scheme: dark;
+  --fundo: #1e1f22;
+  --painel: #2b2d30;
+  --painel-2: #313438;
+  --borda: #3c3f44;
+  --texto: #dfe1e5;
+  --texto-2: #9aa0a6;
+  --destaque: #4c8dff;
+  --destaque-texto: #79a8ff;
+  --texto-no-destaque: #10131a;
+  --erro: #f2555a;
+  --aviso: #e8a33d;
+  --ok: #3fb950;
+  --guia: #ff3db4;
+  --pagina: #ffffff;
+  --margem: #3a3d42;
+  --grade: #e6e9ee;
+  --banda: #8a94a3;
+  --desconhecido: #b0b6bf;
+  --realce: rgba(76, 141, 255, 0.16);
+}
+
+[data-theme='claro'] {
+  color-scheme: light;
+  --fundo: #f3f4f6;
+  --painel: #ffffff;
+  --painel-2: #f6f8fa;
+  --borda: #d0d4da;
+  --texto: #1f2328;
+  --texto-2: #59636e;
+  --destaque: #0969da;
+  --destaque-texto: #0969da;
+  --texto-no-destaque: #ffffff;
+  --erro: #cf222e;
+  --aviso: #9a6700;
+  --ok: #1a7f37;
+  --guia: #d6008f;
+  --pagina: #ffffff;
+  --margem: #c9ced6;
+  --grade: #e6e9ee;
+  --banda: #59636e;
+  --desconhecido: #b0b6bf;
+  --realce: rgba(9, 105, 218, 0.1);
+}
+
+:root {
+  --fonte-interface: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --fonte-codigo: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+  --altura-ferramentas: 36px;
+  --altura-documentos: 28px;
+  --altura-status: 24px;
+  --altura-linha: 24px;
+  --largura-esquerda: 220px;
+  --largura-direita: 260px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font: 12px/1.35 var(--fonte-interface);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 1px;
+}
+
+/* ---------- Estrutura ---------- */
+
+.app {
+  display: grid;
+  grid-template-rows: var(--altura-ferramentas) var(--altura-documentos) minmax(0, 1fr) var(
+      --altura-status
+    );
+  height: 100vh;
+  width: 100vw;
+}
+
+.area-de-trabalho {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--largura-esquerda) minmax(0, 1fr) var(--largura-direita);
+  min-height: 0;
+}
+
+.app[data-esquerda='recolhida'] .area-de-trabalho {
+  grid-template-columns: 0 minmax(0, 1fr) var(--largura-direita);
+}
+
+.app[data-direita='recolhida'] .area-de-trabalho {
+  grid-template-columns: var(--largura-esquerda) minmax(0, 1fr) 0;
+}
+
+.app[data-esquerda='recolhida'][data-direita='recolhida'] .area-de-trabalho {
+  grid-template-columns: 0 minmax(0, 1fr) 0;
+}
+
+.app[data-esquerda='recolhida'] .lateral-esquerda,
+.app[data-direita='recolhida'] .lateral-direita {
+  display: none;
+}
+
+/* ---------- Barra de ferramentas ---------- */
+
+/* position: o menu "Mais" (card 18) se ancora na direita da barra. O gap é lido pelo layout.js. */
+.barra-ferramentas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  background: var(--painel);
+  border-bottom: 1px solid var(--borda);
+  min-width: 0;
+}
+
+.marca {
+  font-weight: 600;
+  font-size: 13px;
+  padding-right: 10px;
+  margin-right: 4px;
+  border-right: 1px solid var(--borda);
+  white-space: nowrap;
+}
+
+.marca span {
+  color: var(--destaque-texto);
+}
+
+.grupo-de-ferramentas {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  margin-right: 2px;
+  border-right: 1px solid var(--borda);
+}
+
+.grupo-de-ferramentas:last-child {
+  border-right: 0;
+}
+
+.espaco {
+  flex: 1;
+}
+
+/* Menu "Mais" (card 18): os grupos que não cabem na barra, um por linha, abaixo do ⋯. Fechado, fica sem pintar mas com
+   layout (os grupos dele são medidos para voltar à barra) e inert. Ancorado na direita da barra: não a alarga. */
+.barra-mais {
+  position: absolute;
+  top: 100%;
+  right: 4px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: calc(100% - 8px);
+  padding: 6px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.barra-mais[inert] {
+  visibility: hidden;
+}
+
+/* Mesma largura que na barra (só a borda some): é pela largura medida aqui que o grupo volta. */
+.barra-mais .grupo-de-ferramentas {
+  border-right-color: transparent;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* O display do .botao venceria o [hidden] do navegador (o ⋯ ficava sempre à vista). */
+.botao[hidden] {
+  display: none;
+}
+
+.botao:hover:not(:disabled) {
+  background: var(--painel-2);
+  border-color: var(--borda);
+}
+
+.botao:disabled {
+  color: var(--texto-2);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.botao[aria-pressed='true'] {
+  background: var(--realce);
+  border-color: var(--destaque);
+}
+
+.botao-primario {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--texto-no-destaque);
+}
+
+.botao-primario:hover:not(:disabled) {
+  background: var(--destaque);
+  filter: brightness(1.1);
+}
+
+.icone {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ---------- Painéis laterais ---------- */
+
+.lateral {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--painel);
+  overflow: hidden;
+}
+
+/* Coluna explícita: um painel com display: none não pode deslocar o centro para outra coluna. */
+.lateral-esquerda {
+  grid-column: 1;
+  border-right: 1px solid var(--borda);
+}
+
+.lateral-direita {
+  grid-column: 3;
+  border-left: 1px solid var(--borda);
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.painel + .painel {
+  border-top: 1px solid var(--borda);
+}
+
+.painel-titulo {
+  margin: 0;
+  height: var(--altura-linha);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  background: var(--painel-2);
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.painel-corpo {
+  flex: 1;
+  overflow: auto;
+  padding: 6px 8px;
+}
+
+.vazio {
+  color: var(--texto-2);
+  padding: 4px 0;
+}
+
+/* ---------- Centro ---------- */
+
+.centro {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.abas-centrais {
+  display: flex;
+  height: var(--altura-linha);
+  background: var(--painel);
+  border-bottom: 1px solid var(--borda);
+}
+
+.aba-central {
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aba-central[aria-selected='true'] {
+  border-bottom-color: var(--destaque);
+  font-weight: 600;
+}
+
+.aba-central[aria-disabled='true'] {
+  color: var(--texto-2);
+  cursor: default;
+}
+
+.conteudo-central {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- Avisos ---------- */
+
+.avisos:empty {
+  display: none;
+}
+
+.avisos {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--painel);
+  border-left: 3px solid var(--aviso);
+}
+
+.aviso[data-tipo='erro'] {
+  border-left-color: var(--erro);
+}
+
+.aviso-texto {
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.aviso-area-pequena {
+  display: none;
+  padding: 4px 8px;
+  background: var(--painel-2);
+  border-bottom: 1px solid var(--aviso);
+  color: var(--texto);
+}
+
+/* ---------- Barra de status ---------- */
+
+.barra-status {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 4px;
+  background: var(--painel);
+  border-top: 1px solid var(--borda);
+  color: var(--texto-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.barra-status > span {
+  padding: 0 10px;
+  border-right: 1px solid var(--borda);
+}
+
+.barra-status > span:empty {
+  display: none;
+}
+
+.barra-status > span:last-child {
+  margin-left: auto;
+  border-right: 0;
+}
+
+.barra-status [data-estado='alterado'] {
+  color: var(--aviso);
+}
+
+/* ---------- Responsivo dentro do iframe (DESENHO.md 2.7) ---------- */
+
+@media (max-width: 1100px) {
+  .area-de-trabalho,
+  .app[data-esquerda='recolhida'] .area-de-trabalho,
+  .app[data-direita='recolhida'] .area-de-trabalho,
+  .app[data-esquerda='recolhida'][data-direita='recolhida'] .area-de-trabalho {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+  }
+
+  /* Em tela estreita os painéis ficam escondidos e abrem por cima do canvas, um de cada vez. */
+  .lateral {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .app[data-sobrepor='esquerda'] .lateral-esquerda,
+  .app[data-sobrepor='direita'] .lateral-direita {
+    display: flex;
+  }
+
+  .lateral-esquerda {
+    left: 0;
+    width: var(--largura-esquerda);
+  }
+
+  .lateral-direita {
+    right: 0;
+    width: var(--largura-direita);
+  }
+}
+
+@media (max-width: 800px) {
+  .aviso-area-pequena {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.grupos {
+  display: contents;
+}

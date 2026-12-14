@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caso" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<style name="Base" fontSize="10" padding="2"/>
+	<subDataset name="itens">
+		<field name="VALOR" class="java.math.BigDecimal"/>
+	</subDataset>
+	<field name="VALOR" class="java.lang.String"/>
+	<title>
+		<band height="120">
+			<textField>
+				<reportElement style="Base" x="0" y="0" width="200" height="20"/>
+				<box padding="1" leftPadding="2"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{VALOR}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="0" y="30" width="200" height="60"/>
+				<c:table xmlns:c="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="itens">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.JREmptyDataSource()]]></dataSourceExpression>
+					</datasetRun>
+					<c:column width="200">
+						<c:columnHeader height="20">
+							<staticText>
+								<reportElement x="0" y="0" width="200" height="20"/>
+								<textElement/>
+								<text><![CDATA[Valor]]></text>
+							</staticText>
+						</c:columnHeader>
+						<c:detailCell height="20">
+							<textField>
+								<reportElement x="0" y="0" width="200" height="20"/>
+								<textElement/>
+								<textFieldExpression><![CDATA[$F{VALOR}]]></textFieldExpression>
+							</textField>
+						</c:detailCell>
+					</c:column>
+				</c:table>
+			</componentElement>
+		</band>
+	</title>
+</jasperReport>

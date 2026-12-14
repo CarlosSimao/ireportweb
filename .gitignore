@@ -1,0 +1,12 @@
+node_modules/
+*.log
+
+# Material de referência (grande, fora do controle de versão)
+ref/
+
+# Artefatos locais
+.playwright-mcp/
+.claude-secundario
+
+# Documentos internos (pesquisa sobre o SankhyaOm), não publicados
+docs-internos/

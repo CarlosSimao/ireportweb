@@ -1,0 +1,9 @@
+# Fim de linha LF no repositório, igual ao endOfLine do Prettier.
+* text=auto eol=lf
+# Amostras de JRXML guardadas byte a byte (CRLF, ISO-8859-1): são o critério de ida e volta sem perda.
+testes/amostras/*.jrxml -text
+# XSD do jar do JR 4.0.0 guardados byte a byte: o teste compara as cópias com o jar do servidor.
+testes/xsd/*.xsd -text
+# Binários versionados.
+*.zip binary
+*.png binary

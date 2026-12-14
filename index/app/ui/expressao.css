@@ -1,0 +1,111 @@
+@charset "UTF-8";
+/* Editor de expressões (card 14): a base do diálogo (.dialogo) vem de abas-documento.css. */
+
+.dialogo.dialogo-expressao {
+  width: min(880px, 96vw);
+  max-width: none;
+}
+
+.expr-contexto {
+  margin: 0 0 8px;
+  color: var(--texto-2);
+}
+
+.expr-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 12px;
+}
+
+.expr-edicao,
+.expr-insercao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.expr-texto,
+.expr-lista,
+.expr-classe select {
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 12px/1.4 var(--fonte-codigo);
+}
+
+.expr-texto {
+  padding: 4px 6px;
+  resize: vertical;
+}
+
+.expr-lista {
+  flex: 1;
+  min-height: 0;
+}
+
+.expr-lista optgroup {
+  font-family: var(--fonte-interface);
+  color: var(--texto-2);
+}
+
+.expr-lista option {
+  color: var(--texto);
+}
+
+.expr-classe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expr-classe[hidden] {
+  display: none;
+}
+
+.expr-classe select {
+  flex: 1;
+  height: 24px;
+}
+
+.expr-avisos {
+  margin: 0;
+  padding: 4px 6px 4px 22px;
+  border-left: 3px solid var(--aviso);
+  background: var(--painel-2);
+}
+
+.expr-avisos[data-estado='ok'] {
+  border-left-color: var(--ok);
+  list-style: none;
+  padding-left: 6px;
+}
+
+.expr-dica {
+  margin: 8px 0 0;
+  color: var(--texto-2);
+}
+
+.expr-erro {
+  margin: 4px 0 0;
+  color: var(--erro);
+}
+
+.expr-erro:empty {
+  display: none;
+}
+
+.dialogo-expressao .dialogo-botoes {
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .expr-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.expr-servidor:empty {
+  display: none;
+}

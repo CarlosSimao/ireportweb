@@ -1,0 +1,126 @@
+@charset "UTF-8";
+/* Report Inspector (card 9): árvore do relatório e menu de contexto. */
+
+.arvore,
+.arvore ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arvore {
+  user-select: none;
+}
+
+.arvore ul {
+  padding-left: 12px;
+}
+
+/* O anel de foco fica na linha: no li ele cercaria a subárvore inteira. */
+.arvore-item:focus-visible {
+  outline: none;
+}
+
+.arvore-item:focus-visible > .arvore-linha {
+  outline: 2px solid var(--destaque);
+  outline-offset: -2px;
+}
+
+.arvore-linha {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 4px 0 0;
+  border-radius: 3px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.arvore-linha:hover {
+  background: var(--painel-2);
+}
+
+.arvore-item[aria-selected='true'] > .arvore-linha {
+  background: var(--realce);
+  box-shadow: inset 2px 0 0 var(--destaque);
+}
+
+.arvore-alternador {
+  flex: none;
+  width: 12px;
+  text-align: center;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.arvore-icone {
+  flex: none;
+  width: 14px;
+  text-align: center;
+  color: var(--destaque-texto);
+}
+
+.arvore-rotulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arvore-categoria > .arvore-linha,
+.arvore-raiz > .arvore-linha {
+  font-weight: 600;
+}
+
+.arvore-ausente > .arvore-linha {
+  color: var(--texto-2);
+  font-style: italic;
+}
+
+.arvore-adicionar {
+  flex: none;
+  margin-left: auto;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--destaque-texto);
+  font-style: normal;
+  cursor: pointer;
+}
+
+.menu-contexto {
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 4px 0;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+}
+
+.menu-contexto .menu-item {
+  padding: 4px 14px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-contexto .menu-item:hover:not([aria-disabled='true']),
+.menu-contexto .menu-item:focus-visible {
+  background: var(--realce);
+}
+
+.menu-contexto .menu-item:focus-visible {
+  outline-offset: -2px;
+}
+
+.menu-contexto .menu-item[aria-disabled='true'] {
+  color: var(--texto-2);
+  cursor: default;
+}

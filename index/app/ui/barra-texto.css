@@ -1,0 +1,89 @@
+@charset "UTF-8";
+/* Barra de texto (card 10, DESENHO.md 2.2) e editor de texto no lugar, no canvas. */
+
+/* A barra é uma linha própria da grade da .app, logo abaixo da barra de ferramentas. */
+.app {
+  grid-template-rows:
+    var(--altura-ferramentas) var(--altura-barra-texto) var(--altura-documentos)
+    minmax(0, 1fr) var(--altura-status);
+  --altura-barra-texto: 28px;
+}
+
+.barra-texto {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--borda);
+  background: var(--painel);
+  overflow-x: auto;
+}
+
+.barra-texto-grupo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  margin-right: 4px;
+  border-right: 1px solid var(--borda);
+}
+
+.barra-texto-grupo:last-child {
+  border-right: 0;
+}
+
+.barra-texto .botao {
+  height: 22px;
+  min-width: 24px;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.barra-texto .prop-campo {
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--fundo);
+}
+
+.barra-texto-fonte {
+  width: 140px;
+}
+
+.barra-texto-tamanho {
+  width: 44px;
+}
+
+.barra-texto-cor {
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: none;
+}
+
+.edicao-no-lugar {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 2px solid var(--destaque);
+  background: #ffffff;
+  color: var(--cor-frente);
+  font: inherit;
+  text-align: inherit;
+  resize: none;
+}
+
+/* Cor herdada (estilo ou padrão): borda tracejada, como o itálico dos campos. */
+.barra-texto-cor[data-herdado] {
+  border-style: dashed;
+}

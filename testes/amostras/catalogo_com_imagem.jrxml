@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="catalogo_com_imagem" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.4641000000000006"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Titulo" fontName="Arial" fontSize="24" isBold="true" pdfFontName="Helvetica-Bold"/>
+	<style name="Subtitulo" forecolor="#555555" fontName="Arial" fontSize="14" pdfFontName="Helvetica"/>
+	<style name="Cabecalho" forecolor="#333333" fontName="Arial" fontSize="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+	<style name="Linha" fontName="Arial" fontSize="10" pdfFontName="Helvetica"/>
+	<parameter name="P_VIGENCIA" class="java.sql.Timestamp">
+		<parameterDescription><![CDATA[Preços vigentes em]]></parameterDescription>
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_CODGRUPO" class="java.math.BigDecimal">
+		<property name="nomeTabela" value="TGFGRU"/>
+		<parameterDescription><![CDATA[Grupo de produtos]]></parameterDescription>
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_CODPROD" class="java.math.BigDecimal">
+		<property name="nomeTabela" value="TGFPRO"/>
+		<parameterDescription><![CDATA[Produto]]></parameterDescription>
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
+	<parameter name="PDIR_MODELO" class="java.lang.String" isForPrompting="false"/>
+	<queryString>
+		<![CDATA[SELECT
+	pro.codigo,
+	pro.descricao,
+	pro.marca,
+	gru.nome AS grupo,
+	pre.preco
+FROM produtos_exemplo pro
+INNER JOIN grupos_exemplo gru ON gru.codigo = pro.codgrupo
+INNER JOIN precos_exemplo pre ON pre.codproduto = pro.codigo
+
+WHERE pre.vigencia <= $P{P_VIGENCIA}
+	AND (pro.codgrupo = $P{P_CODGRUPO} OR $P{P_CODGRUPO} IS NULL)
+	AND (pro.codigo = $P{P_CODPROD} OR $P{P_CODPROD} IS NULL)
+ORDER BY
+	gru.nome,
+	pro.descricao]]>
+	</queryString>
+	<field name="CODIGO" class="java.math.BigDecimal"/>
+	<field name="DESCRICAO" class="java.lang.String"/>
+	<field name="MARCA" class="java.lang.String"/>
+	<field name="GRUPO" class="java.lang.String"/>
+	<field name="PRECO" class="java.math.BigDecimal"/>
+	<variable name="V_QTD_PRODUTOS" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{CODIGO}]]></variableExpression>
+	</variable>
+	<group name="Quebra">
+		<groupExpression><![CDATA[(int)($V{REPORT_COUNT}/20)]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="84" splitType="Stretch">
+			<staticText>
+				<reportElement style="Titulo" x="0" y="10" width="300" height="32"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Catálogo de Produtos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Subtitulo" x="0" y="42" width="300" height="22"/>
+				<textElement/>
+				<text><![CDATA[Loja Exemplo Ltda]]></text>
+			</staticText>
+			<image>
+				<reportElement x="415" y="0" width="140" height="70"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{PDIR_MODELO}+"logo_catalogo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="24" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="22" backcolor="#E6E6E6"/>
+			</rectangle>
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="22" width="555" height="1"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Cabecalho" x="4" y="2" width="246" height="18"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Produto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecalho" x="250" y="2" width="110" height="18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Marca]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecalho" x="360" y="2" width="100" height="18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Grupo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecalho" x="460" y="2" width="91" height="18"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[Preço]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<textField>
+				<reportElement style="Linha" x="4" y="2" width="246" height="18"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{CODIGO} + " - " + $F{DESCRICAO}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Linha" x="250" y="2" width="110" height="18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{MARCA}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Linha" x="360" y="2" width="100" height="18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{GRUPO}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤ #,##0.00">
+				<reportElement style="Linha" x="460" y="2" width="91" height="18"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression class="java.math.BigDecimal"><![CDATA[$F{PRECO}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="21" width="555" height="1"/>
+				<graphicElement>
+					<pen lineStyle="Dashed" lineColor="#BBBBBB"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<textField pattern="dd/MM/yyyy">
+				<reportElement style="Cabecalho" x="0" y="0" width="200" height="20"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.util.Date"><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Cabecalho" x="435" y="0" width="80" height="20"/>
+				<textElement textAlignment="Right">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="Cabecalho" x="515" y="0" width="40" height="20"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="24" splitType="Stretch">
+			<textField>
+				<reportElement x="355" y="2" width="200" height="20"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$V{V_QTD_PRODUTOS} + " produto(s) no catálogo"]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

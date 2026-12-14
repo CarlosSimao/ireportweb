@@ -1,0 +1,146 @@
+@charset "UTF-8";
+/* Editor da query (card 17): a base do diálogo (.dialogo) vem de abas-documento.css. */
+
+.dialogo.dialogo-query {
+  width: min(980px, 96vw);
+  max-width: none;
+}
+
+.query-contexto {
+  margin: 0 0 8px;
+  color: var(--texto-2);
+}
+
+.query-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 12px;
+}
+
+.query-edicao,
+.query-insercao,
+.query-dicionario {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.query-texto,
+.query-lista,
+.query-filtro,
+.query-valor input {
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 12px/1.4 var(--fonte-codigo);
+}
+
+.query-texto {
+  padding: 4px 6px;
+  resize: vertical;
+}
+
+.query-filtro,
+.query-valor input {
+  height: 24px;
+  padding: 0 6px;
+}
+
+.query-rotulo {
+  margin-top: 6px;
+}
+
+.query-leitura {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.query-situacao {
+  margin: 0;
+  color: var(--texto-2);
+}
+
+.query-situacao[data-estado='erro'] {
+  color: var(--erro);
+}
+
+.query-avisos {
+  margin: 0;
+  padding: 4px 6px 4px 22px;
+  border-left: 3px solid var(--aviso);
+  background: var(--painel-2);
+}
+
+.query-avisos[hidden],
+.query-diferenca[hidden] {
+  display: none;
+}
+
+.query-valores {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.query-valor {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fonte-codigo);
+}
+
+.query-diferenca {
+  max-height: 220px;
+  overflow: auto;
+}
+
+.query-grupo {
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+}
+
+.query-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fonte-codigo);
+}
+
+.query-nota,
+.query-ignorada {
+  color: var(--texto-2);
+}
+
+.query-ignorada {
+  margin: 0;
+}
+
+.query-dica {
+  margin: 8px 0 0;
+  color: var(--texto-2);
+}
+
+.query-erro {
+  margin: 4px 0 0;
+  color: var(--erro);
+}
+
+.query-erro:empty {
+  display: none;
+}
+
+.dialogo-query .dialogo-botoes {
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .query-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,17 @@
+@charset "UTF-8";
+/* Realce ao arrastar arquivos. A barra de documentos fica em abas-documento.css (card 12). */
+
+[data-arrastando='true'] .conteudo-central::after {
+  content: 'Solte os arquivos .jrxml para abrir';
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--destaque);
+  border-radius: 6px;
+  background: var(--realce);
+  color: var(--texto);
+  font-size: 14px;
+  pointer-events: none;
+}

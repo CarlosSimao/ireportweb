@@ -1,0 +1,123 @@
+@charset "UTF-8";
+/* Painel de propriedades (card 10): grupos recolhíveis, rótulo e editor por linha, valor herdado em itálico. */
+
+.prop-titulo {
+  margin: 0 0 4px;
+  font: 600 12px/1.35 var(--fonte-codigo);
+  color: var(--destaque-texto);
+  overflow-wrap: anywhere;
+}
+
+.prop-acao {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 4px;
+  border-color: var(--borda);
+}
+
+.prop-grupo {
+  border-top: 1px solid var(--borda);
+}
+
+.prop-grupo > summary {
+  padding: 4px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prop-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 2px 4px;
+  min-height: var(--altura-linha);
+}
+
+.prop-linha > label {
+  color: var(--texto-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Valor explícito no arquivo: rótulo forte, como o iReport mostra o que difere do padrão. */
+.prop-linha[data-estado='explicito'] > label {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.prop-linha .prop-campo,
+.prop-linha select {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: var(--fundo);
+}
+
+.prop-linha textarea.prop-campo {
+  height: auto;
+  padding: 2px 4px;
+  font-family: var(--fonte-codigo);
+  resize: vertical;
+}
+
+.prop-campo::placeholder {
+  color: var(--texto-2);
+  font-style: italic;
+}
+
+.prop-linha[data-estado='herdado'] select {
+  color: var(--texto-2);
+  font-style: italic;
+}
+
+.prop-campo[aria-invalid='true'],
+.prop-campo:invalid {
+  border-color: var(--erro);
+}
+
+.prop-editor {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.prop-cor {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+  background: none;
+}
+
+.prop-fx,
+.prop-restaurar {
+  height: 22px;
+  padding: 0 4px;
+}
+
+.prop-fx {
+  flex: none;
+  font-style: italic;
+}
+
+.prop-erro {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--erro);
+}
+
+.prop-erro:empty {
+  display: none;
+}
+
+/* Rótulo e editor lado a lado pedem um pouco mais que os 260 px da casca. */
+.app {
+  --largura-direita: 300px;
+}

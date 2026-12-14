@@ -1,0 +1,41 @@
+@charset "UTF-8";
+/* Diálogos do cadastro de dados (card 13). O .dialogo base fica em abas-documento.css. */
+
+.dialogo-dados {
+  min-width: 340px;
+}
+
+.dados-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dados-campo {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.dados-marcar {
+  grid-template-columns: auto 1fr;
+}
+
+.dados-predefinicoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.dados-nota {
+  margin: 0;
+  color: var(--texto-2);
+}
+
+.dados-erro {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--erro);
+}

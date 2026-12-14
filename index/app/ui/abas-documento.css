@@ -1,0 +1,109 @@
+@charset "UTF-8";
+/* Abas de documento, navegação de subrelatório e diálogo de fechar (card 12). */
+
+/* min-width 0: sem ele, a coluna auto do grid da .app cresce até a soma das abas e a tela passa da largura do iframe. */
+.barra-documentos {
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 8px 0 0;
+  background: var(--painel-2);
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas-documento {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.aba-documento {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  max-width: 280px;
+  height: 100%;
+  padding: 0 4px 0 10px;
+  border: 0;
+  border-right: 1px solid var(--borda);
+  background: transparent;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.aba-documento[aria-selected='true'] {
+  background: var(--painel);
+  box-shadow: inset 0 -2px 0 var(--destaque);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.aba-documento-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aba-documento-alterado {
+  flex: none;
+  min-width: 0.8em;
+  color: var(--destaque-texto);
+}
+
+.barra-documentos .botao {
+  align-self: center;
+  height: 22px;
+  padding: 0 6px;
+}
+
+.aba-documento-fechar {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.aba-documento-fechar:hover {
+  background: var(--painel-2);
+  color: var(--texto);
+}
+
+.botao-navegacao[hidden] {
+  display: none;
+}
+
+.dialogo {
+  min-width: 320px;
+  max-width: 480px;
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--painel);
+  color: var(--texto);
+}
+
+.dialogo::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.dialogo-titulo {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.dialogo-mensagem {
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.dialogo-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

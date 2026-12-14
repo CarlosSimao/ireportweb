@@ -1,0 +1,46 @@
+@charset "UTF-8";
+/* Lista de atalhos (card 18). O .dialogo base fica em abas-documento.css. */
+
+.dialogo.dialogo-atalhos {
+  max-width: min(680px, calc(100vw - 32px));
+}
+
+.atalhos-secoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px 24px;
+  max-height: min(70vh, 520px);
+  overflow: auto;
+  margin-bottom: 12px;
+}
+
+/* Colunas fixas: as teclas ficam alinhadas entre as seções. */
+.atalhos-tabela {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  align-self: start;
+}
+
+.atalhos-tabela caption {
+  padding: 4px 0;
+  text-align: left;
+  color: var(--texto-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.atalhos-tabela th {
+  width: 42%;
+  padding: 2px 12px 2px 0;
+  text-align: left;
+  vertical-align: top;
+  font: 12px var(--fonte-codigo);
+  overflow-wrap: anywhere;
+}
+
+.atalhos-tabela td {
+  padding: 2px 0;
+}

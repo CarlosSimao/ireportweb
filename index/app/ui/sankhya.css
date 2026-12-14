@@ -1,0 +1,90 @@
+@charset "UTF-8";
+/* Relatórios do Sankhya (card 16). O .dialogo base fica em abas-documento.css. */
+
+.dialogo.dialogo-sankhya {
+  width: min(640px, calc(100vw - 32px));
+  max-width: none;
+}
+
+.sankhya-formulario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sankhya-busca {
+  flex: 1;
+  min-width: 0;
+}
+
+.sankhya-situacao,
+.sankhya-erro {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: var(--texto-2);
+}
+
+.sankhya-erro {
+  color: var(--erro);
+  overflow-wrap: anywhere;
+}
+
+.sankhya-lista {
+  max-height: min(360px, 50vh);
+  margin: 8px 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--borda);
+}
+
+.sankhya-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--borda);
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sankhya-item:hover,
+.sankhya-item:focus-visible {
+  background: var(--realce);
+}
+
+.sankhya-nurfe,
+.sankhya-alteracao,
+.sankhya-usuario {
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sankhya-descricao {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sankhya-paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dialogo-sankhya-envio .sankhya-conflito {
+  padding: 6px 8px;
+  border-left: 3px solid var(--aviso);
+  background: var(--painel-2);
+}
+
+.aviso[data-tipo='ok'] {
+  border-left-color: var(--ok);
+}

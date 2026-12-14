@@ -1,0 +1,184 @@
+@charset "UTF-8";
+/* Contagem na barra de status, gaveta de avisos e faixa das conversões da abertura (card 11). */
+
+.status-avisos {
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid var(--borda);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.status-avisos[hidden] {
+  display: none;
+}
+
+.status-avisos:hover,
+.status-avisos[aria-expanded='true'] {
+  background: var(--painel-2);
+}
+
+.status-avisos[data-estado='erro'] {
+  color: var(--erro);
+}
+
+.status-avisos[data-estado='aviso'] {
+  color: var(--aviso);
+}
+
+/* Gaveta por cima da área de trabalho, presa à barra de status: fora do fluxo do grid da .app. */
+.gaveta-avisos {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--altura-status);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  max-height: 40vh;
+  background: var(--painel);
+  border-top: 1px solid var(--borda);
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.gaveta-avisos[hidden] {
+  display: none;
+}
+
+.gaveta-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.gaveta-titulo {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gaveta-situacao {
+  color: var(--texto-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gaveta-situacao[data-estado='erros'],
+.gaveta-situacao[data-estado='falha'] {
+  color: var(--erro);
+}
+
+.gaveta-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.gaveta-item {
+  display: grid;
+  grid-template-columns: 20px 190px minmax(0, 1fr) minmax(0, 220px);
+  gap: 8px;
+  width: 100%;
+  min-height: var(--altura-linha);
+  padding: 2px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--borda);
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gaveta-item:hover {
+  background: var(--painel-2);
+}
+
+.gaveta-item[data-severidade='erro'] .gaveta-severidade {
+  color: var(--erro);
+}
+
+.gaveta-item[data-severidade='aviso'] .gaveta-severidade {
+  color: var(--aviso);
+}
+
+.gaveta-regra,
+.gaveta-no {
+  color: var(--texto-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gaveta-mensagem {
+  overflow-wrap: anywhere;
+}
+
+.gaveta-avisos > .vazio {
+  margin: 0;
+  padding: 6px 8px;
+}
+
+.faixa-conversoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  background: var(--painel-2);
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto-2);
+}
+
+.faixa-conversoes[hidden],
+.faixa-conversoes .botao[hidden] {
+  display: none;
+}
+
+.faixa-texto {
+  flex: 1;
+}
+
+/* Rascunhos para recuperar (rascunho.js). */
+.faixa-rascunhos {
+  display: flex;
+  flex-direction: column;
+  background: var(--painel);
+  border-bottom: 1px solid var(--aviso);
+}
+
+.faixa-rascunhos[hidden] {
+  display: none;
+}
+
+.rascunho-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+}
+
+.rascunho-texto {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+/* Só para leitor de tela: fora da tela, mas lido (contagem em palavras, severidade na gaveta). */
+.so-leitor,
+.barra-status > span.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

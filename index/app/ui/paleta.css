@@ -1,0 +1,90 @@
+@charset "UTF-8";
+/* Paleta e menu "Novo" (card 8). A paleta ocupa só a altura dos itens; o resto da lateral fica para o inspector. */
+
+.painel[data-painel='paleta'] {
+  flex: 0 1 auto;
+  max-height: 50%;
+}
+
+.paleta-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.paleta-item {
+  justify-content: flex-start;
+  height: var(--altura-linha);
+  gap: 8px;
+  touch-action: none;
+}
+
+.paleta-item .icone {
+  width: 16px;
+  text-align: center;
+}
+
+.paleta-dica {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+/* Rótulo que segue o ponteiro no arrasto; tracejado onde soltar não cria nada. */
+.paleta-fantasma {
+  position: fixed;
+  z-index: 20;
+  padding: 2px 6px;
+  border: 1px solid var(--destaque);
+  border-radius: 3px;
+  background: var(--painel);
+  pointer-events: none;
+  transform: translate(8px, 8px);
+}
+
+.paleta-fantasma[data-fora] {
+  border-style: dashed;
+  color: var(--texto-2);
+}
+
+.paleta-retangulo {
+  position: fixed;
+  z-index: 20;
+  border: 1px dashed var(--destaque);
+  background: var(--realce);
+  pointer-events: none;
+}
+
+.paleta-desenhando .canvas-rolagem,
+.paleta-desenhando .canvas-rolagem * {
+  cursor: crosshair;
+}
+
+.menu {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 4px 0;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  background: var(--painel);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu .menu-item {
+  height: var(--altura-linha);
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu .menu-item:hover,
+.menu .menu-item:focus-visible {
+  background: var(--realce);
+}

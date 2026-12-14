@@ -1,0 +1,499 @@
+@charset "UTF-8";
+/* Canvas do designer (DESENHO.md 2.2): a página é sempre branca, margens em cinza, bandas empilhadas.
+   Card 4: réguas, grade, zoom (CSS zoom na .folha), seleção com alças, laço, guias e divisor de banda arrastável. */
+
+.designer {
+  --espessura-da-regua: 18px;
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-rolagem {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--fundo);
+  user-select: none;
+}
+
+.designer.com-documento .canvas-rolagem {
+  inset: var(--espessura-da-regua) 0 0 var(--espessura-da-regua);
+}
+
+.regua,
+.regua-canto {
+  position: absolute;
+  display: none;
+  background: var(--painel-2);
+}
+
+.designer.com-documento .regua,
+.designer.com-documento .regua-canto {
+  display: block;
+}
+
+.regua-canto {
+  top: 0;
+  left: 0;
+  width: var(--espessura-da-regua);
+  height: var(--espessura-da-regua);
+  border-right: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.regua-horizontal {
+  top: 0;
+  left: var(--espessura-da-regua);
+  width: calc(100% - var(--espessura-da-regua));
+  height: var(--espessura-da-regua);
+}
+
+.regua-vertical {
+  top: var(--espessura-da-regua);
+  left: 0;
+  width: var(--espessura-da-regua);
+  height: calc(100% - var(--espessura-da-regua));
+}
+
+.mesa {
+  display: inline-block;
+  min-width: 100%;
+  /* À esquerda, a calha dos rótulos de banda (LARGURA_DA_CALHA do canvas.js) mais uma folga. */
+  padding: 24px 48px 48px 136px;
+}
+
+/* Folha (com zoom) e sobreposição (sem zoom: alças, laço e guias com tamanho fixo na tela), na mesma origem. */
+.palco {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.folha {
+  position: relative;
+  background: var(--margem);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  color: #000000;
+}
+
+.area-util {
+  position: absolute;
+  background: var(--pagina);
+}
+
+.banda {
+  position: absolute;
+}
+
+.banda.selecionado {
+  background-color: var(--realce);
+}
+
+/* Grade a partir do canto de cada banda (o snap conta do contentor); a linha fica com 1px de tela em qualquer zoom. */
+.folha.com-grade .banda {
+  --linha-da-grade: calc(1px / var(--escala));
+  background-image:
+    linear-gradient(
+      to right,
+      var(--grade) var(--linha-da-grade),
+      transparent var(--linha-da-grade)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grade) var(--linha-da-grade),
+      transparent var(--linha-da-grade)
+    );
+  background-size: var(--passo-da-grade) var(--passo-da-grade);
+}
+
+/* Divisores de banda: acima dos elementos, linha sólida da calha até a borda direita da folha. */
+.divisores {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.divisor-linha {
+  position: absolute;
+  border-top: 1px solid var(--banda);
+}
+
+.divisor-rotulo {
+  position: absolute;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  font: 11px/16px var(--fonte-interface);
+  color: var(--texto-2);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.divisor-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Faixa sobre a linha do divisor: arrastar muda a altura da banda; duplo clique ajusta ao conteúdo. */
+.divisor-alca {
+  position: absolute;
+  pointer-events: auto;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.divisor-alca:hover {
+  background: var(--realce);
+}
+
+.divisor-altura {
+  flex: none;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.elemento {
+  --marca-expressao: rgba(9, 105, 218, 0.09);
+  position: absolute;
+  --cor-frente: #000000;
+  color: var(--cor-frente);
+  outline: 1px dotted rgba(110, 118, 129, 0.55);
+  outline-offset: -1px;
+  overflow: hidden;
+  cursor: default;
+}
+
+.elemento.selecionado {
+  outline: 2px solid var(--destaque);
+  outline-offset: 0;
+  z-index: 1;
+  cursor: move;
+}
+
+.elemento {
+  touch-action: none;
+}
+
+.elemento-staticText,
+.elemento-textField {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  line-height: 1.15;
+}
+
+.elemento .texto {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* textField: fonte, tamanho e cor do próprio elemento; a expressão fica numa linha, com fundo leve por cima do
+   backcolor para distinguir do texto fixo. */
+.elemento-textField {
+  background-image: linear-gradient(var(--marca-expressao), var(--marca-expressao));
+}
+
+.elemento-textField .texto {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.elemento-rectangle,
+.elemento-ellipse {
+  border: 1px solid var(--cor-frente);
+  outline: 0;
+}
+
+.elemento-ellipse {
+  border-radius: 50%;
+}
+
+.elemento-line {
+  overflow: visible;
+  outline: 0;
+}
+
+.elemento-line .linha {
+  display: block;
+  stroke: var(--cor-frente);
+  stroke-width: 1;
+}
+
+.elemento-frame {
+  outline: 1px solid rgba(110, 118, 129, 0.55);
+  overflow: visible;
+}
+
+.elemento-image,
+.elemento-subreport,
+.elemento-break,
+.elemento-desconhecido {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 3px;
+  font: 10px/1.2 var(--fonte-interface);
+  color: #333333;
+}
+
+.elemento-image {
+  background: rgba(9, 105, 218, 0.06);
+  outline: 1px dashed #6e7681;
+}
+
+.elemento-subreport {
+  background: rgba(130, 80, 223, 0.08);
+  outline: 1px solid #8250df;
+}
+
+.elemento-break {
+  overflow: visible;
+  border-top: 2px dashed #cf222e;
+  outline: 0;
+}
+
+.elemento-desconhecido {
+  outline: 1px solid var(--desconhecido);
+  background: repeating-linear-gradient(-45deg, transparent 0 5px, var(--desconhecido) 5px 6px);
+}
+
+/* Card 19: gráfico e código de barras como ícone e legenda (os dados só aparecem no preview). */
+.elemento-pieChart,
+.elemento-barChart,
+.elemento-lineChart,
+.elemento-codigo-de-barras {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 2px 3px;
+  font: 10px/1.2 var(--fonte-interface);
+  color: #333333;
+  text-align: center;
+  background: rgba(26, 127, 55, 0.06);
+  outline: 1px solid #1a7f37;
+}
+
+.elemento .icone-do-componente {
+  font-size: 28px;
+  line-height: 1;
+  color: #1a7f37;
+}
+
+.elemento-codigo-de-barras .icone-do-componente {
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #333333 0 2px,
+    transparent 2px 3px,
+    #333333 3px 4px,
+    transparent 4px 7px
+  );
+}
+
+.elemento .rotulo {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.elemento .detalhe {
+  font-family: var(--fonte-codigo);
+  overflow-wrap: anywhere;
+  color: #444c56;
+}
+
+.canvas-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  text-align: center;
+}
+
+.canvas-vazio-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.canvas-vazio-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Os botões do estado vazio têm borda: soltos no fundo, sem ela não pareceriam botões (card 18). */
+.canvas-vazio .botao:not(.botao-primario) {
+  border-color: var(--borda);
+  background: var(--painel);
+}
+
+.canvas-vazio-rotulo {
+  color: var(--texto-2);
+}
+
+/* ---------- Seleção e gestos (selecao.js, arrasto.js) ---------- */
+
+.sobreposicao,
+.camada-das-alcas,
+.camada-do-gesto {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sobreposicao {
+  z-index: 3;
+}
+
+.alca {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -4px 0 0 -4px;
+  background: var(--pagina);
+  border: 1px solid var(--destaque);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.alca-nw,
+.alca-se {
+  cursor: nwse-resize;
+}
+
+.alca-ne,
+.alca-sw {
+  cursor: nesw-resize;
+}
+
+.alca-n,
+.alca-s {
+  cursor: ns-resize;
+}
+
+.alca-e,
+.alca-w {
+  cursor: ew-resize;
+}
+
+.laco {
+  position: absolute;
+  border: 1px dashed var(--destaque);
+  background: var(--realce);
+}
+
+.guia {
+  position: absolute;
+}
+
+.guia-vertical {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--guia);
+}
+
+.guia-horizontal {
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--guia);
+}
+
+.dica-do-gesto {
+  position: absolute;
+  padding: 2px 6px;
+  font: 11px/16px var(--fonte-interface);
+  white-space: nowrap;
+  color: var(--texto);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+}
+
+/* ---------- Ferramentas do designer na barra (ferramentas-do-designer.js) ---------- */
+
+.campo-passo,
+.seletor-de-zoom {
+  height: 24px;
+  padding: 0 4px;
+  color: var(--texto);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 3px;
+}
+
+.campo-passo {
+  width: 48px;
+}
+
+/* Só a escala aparece fechado; sem largura, o select teria a do "Ajustar à largura" (card 18: a barra cabe mais). */
+.seletor-de-zoom {
+  width: 72px;
+}
+
+/* ---------- Card 7: destino do arrasto entre contentores e menus de layout (comandos-layout.js) ---------- */
+
+.destino-do-arrasto {
+  position: absolute;
+}
+
+/* Destino de um arrasto entre contentores e o contentor onde cai o item da paleta (card 18): o mesmo realce. Só a cor
+   de fundo, para a banda não perder a grade (background-image). */
+.destino-do-arrasto,
+.destino-da-paleta {
+  outline: 2px dashed var(--destaque);
+  outline-offset: -1px;
+  background-color: var(--realce);
+}
+
+.menu-de-layout {
+  position: fixed;
+  inset: auto;
+  margin: 2px 0 0;
+  padding: 4px 0;
+  min-width: 200px;
+  color: var(--texto);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  font: 12px/1.35 var(--fonte-interface);
+}
+
+.menu-de-layout .menu-item {
+  display: block;
+  width: 100%;
+  padding: 4px 12px;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu-de-layout .menu-item:hover:not(:disabled),
+.menu-de-layout .menu-item:focus-visible {
+  background: var(--realce);
+}
+
+.menu-de-layout .menu-item:disabled {
+  color: var(--texto-2);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.menu-separador {
+  margin: 4px 0;
+  border-top: 1px solid var(--borda);
+}

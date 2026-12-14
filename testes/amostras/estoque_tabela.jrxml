@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="estoque_tabela" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.2100000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F0F0">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#DCE6F0">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Estoque por depósito">
+		<parameter name="P_DEPOSITO" class="java.math.BigDecimal">
+			<parameterDescription><![CDATA[Depósito:]]></parameterDescription>
+		</parameter>
+		<parameter name="P_DATA" class="java.sql.Timestamp">
+			<parameterDescription><![CDATA[Posição em:]]></parameterDescription>
+		</parameter>
+		<queryString>
+			<![CDATA[/*Estoque por depósito da Loja Exemplo*/
+select
+dep.nome as deposito,
+pro.codigo,
+pro.descricao,
+pro.unidade,
+est.quantidade,
+est.reservado,
+est.quantidade - est.reservado as disponivel,
+est.custo_medio
+from estoque_exemplo est
+inner join produtos_exemplo pro on pro.codigo = est.codproduto
+inner join depositos_exemplo dep on dep.codigo = est.coddeposito
+where est.coddeposito = $P{P_DEPOSITO}
+and trunc(est.data_posicao) = trunc($P{P_DATA})
+order by pro.descricao]]>
+		</queryString>
+		<field name="DEPOSITO" class="java.lang.String"/>
+		<field name="CODIGO" class="java.math.BigDecimal"/>
+		<field name="DESCRICAO" class="java.lang.String"/>
+		<field name="UNIDADE" class="java.lang.String"/>
+		<field name="QUANTIDADE" class="java.lang.Double"/>
+		<field name="RESERVADO" class="java.lang.Double"/>
+		<field name="DISPONIVEL" class="java.lang.Double"/>
+		<field name="CUSTO_MEDIO" class="java.math.BigDecimal"/>
+	</subDataset>
+	<parameter name="P_DEPOSITO" class="java.math.BigDecimal">
+		<parameterDescription><![CDATA[Depósito:]]></parameterDescription>
+	</parameter>
+	<parameter name="P_DATA" class="java.sql.Timestamp">
+		<parameterDescription><![CDATA[Posição em:]]></parameterDescription>
+	</parameter>
+	<queryString>
+		<![CDATA[select 1 as um from dual]]>
+	</queryString>
+	<field name="UM" class="java.math.BigDecimal"/>
+	<detail>
+		<band height="70" splitType="Stretch">
+			<componentElement>
+				<reportElement key="table" style="table" x="0" y="0" width="802" height="70"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Estoque por depósito">
+						<datasetParameter name="P_DEPOSITO">
+							<datasetParameterExpression><![CDATA[$P{P_DEPOSITO}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="P_DATA">
+							<datasetParameterExpression><![CDATA[$P{P_DATA}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="140">
+						<jr:tableHeader style="table_TH" height="24" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="140" height="24"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Depósito]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="table_CH" height="10" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="140" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression class="java.lang.String"><![CDATA[$F{DEPOSITO}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="70">
+						<jr:tableHeader style="table_TH" height="24" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="70" height="24"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Código]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="table_CH" height="10" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="70" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression class="java.math.BigDecimal"><![CDATA[$F{CODIGO}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="252">
+						<jr:tableHeader style="table_TH" height="24" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="252" height="24"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Descrição]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="table_CH" height="10" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="252" height="20"/>
+								<textElement verticalAlignment="Middle"/>
+								<textFieldExpression class="java.lang.String"><![CDATA[$F{DESCRICAO}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="60">
+						<jr:tableHeader style="table_TH" height="24" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="60" height="24"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Unidade]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="table_CH" height="10" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="60" height="20"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression class="java.lang.String"><![CDATA[$F{UNIDADE}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90">
+						<jr:tableHeader style="table_TH" height="24" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="90" height="24"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Quantidade]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="table_CH" height="10" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField pattern="#,##0.###">
+								<reportElement x="0" y="0" width="90" height="20"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle"/>
+								<textFieldExpression class="java.lang.Double"><![CDATA[$F{QUANTIDADE}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="90">
+						<jr:tableHeader style="table_TH" height="24" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="90" height="24"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Disponível]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="table_CH" height="10" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField pattern="#,##0.###">
+								<reportElement x="0" y="0" width="90" height="20"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle"/>
+								<textFieldExpression class="java.lang.Double"><![CDATA[$F{DISPONIVEL}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="100">
+						<jr:tableHeader style="table_TH" height="24" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="100" height="24"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Custo médio]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="table_CH" height="10" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="20" rowSpan="1">
+							<textField pattern="¤ #,##0.00" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="100" height="20"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle"/>
+								<textFieldExpression class="java.math.BigDecimal"><![CDATA[$F{CUSTO_MEDIO}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,99 @@
+@charset "UTF-8";
+/* Aba XML (card 5): barra de ações, erro, números de linha ao lado do texto e dica de teclado. */
+
+.aba-xml:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  background: var(--painel);
+}
+
+.xml-barra {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--altura-linha);
+  padding: 0 6px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.xml-situacao {
+  margin-left: 6px;
+  color: var(--texto-2);
+}
+
+.xml-busca {
+  width: 180px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  background: var(--fundo);
+}
+
+.xml-erro:empty {
+  display: none;
+}
+
+.xml-erro {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--borda);
+  color: var(--erro);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Números e texto com a mesma fonte, altura de linha e margem superior: a linha N do texto fica ao lado do número N. */
+.xml-editor {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  font: 12px/18px var(--fonte-codigo);
+}
+
+.xml-numeros,
+.xml-texto {
+  margin: 0;
+  padding: 4px 8px;
+  font: inherit;
+  tab-size: 4;
+}
+
+/* Largura fixa e contain: trocar os números não refaz o layout do textarea. */
+.xml-numeros {
+  flex: none;
+  box-sizing: border-box;
+  width: 64px;
+  contain: strict;
+  overflow: hidden;
+  text-align: right;
+  color: var(--texto-2);
+  background: var(--painel-2);
+  border-right: 1px solid var(--borda);
+  user-select: none;
+}
+
+.xml-texto {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  resize: none;
+  white-space: pre;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+.xml-texto:focus-visible {
+  outline-offset: -2px;
+}
+
+.xml-dica {
+  padding: 2px 8px;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-2);
+}
+
+/* Folga embaixo: no fim do texto (com a barra de rolagem horizontal), o <pre> ainda consegue rolar o deslocamento
+   da primeira linha e os últimos números ficam alinhados. */
+.xml-numeros::after {
+  content: '\A\A';
+}
