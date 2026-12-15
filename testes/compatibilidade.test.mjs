@@ -228,6 +228,41 @@ test('a sintaxe Java posterior ao 1.5 só é procurada em relatório Java', () =
   assert.deepEqual(verificarCompatibilidade(doc), []);
 });
 
+const JRXML_COM_EXPRESSAO = (linguagem, expressao) =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="r" ${linguagem}pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">\n<field name="X" class="java.lang.String"/>\n<title><band height="20"><textField><reportElement x="0" y="0" width="100" height="20"/><textElement/><textFieldExpression class="java.lang.String"><![CDATA[${expressao}]]></textFieldExpression></textField></band></title>\n</jasperReport>`;
+
+function ocorrenciasDaCifra(linguagem, expressao) {
+  const doc = analisarJrxml(JRXML_COM_EXPRESSAO(linguagem, expressao));
+  return verificarCompatibilidade(doc).filter((o) => o.regra === 'cifra-em-gstring-groovy');
+}
+
+test('cifra-em-gstring-groovy aponta $ solto em string de aspas duplas, só em Groovy', () => {
+  const groovy = 'language="groovy" ';
+  for (const expressao of [
+    '"R$ " + new java.text.DecimalFormat("#,##0.00").format($F{X})',
+    '"R$"',
+    '"$ 5"',
+  ]) {
+    const [ocorrencia] = ocorrenciasDaCifra(groovy, expressao);
+    assert.ok(ocorrencia, expressao);
+    assert.equal(ocorrencia.severidade, 'erro');
+    assert.match(ocorrencia.mensagem, /R\\\$/);
+  }
+  for (const expressao of [
+    '$F{X}',
+    '$P{X} + $V{PAGE_NUMBER} + $P!{X}',
+    '"${x}"',
+    '"$x"',
+    '"R\\$ "',
+    "'R$ '",
+    '$F{X} /* "R$ " */',
+  ]) {
+    assert.deepEqual(ocorrenciasDaCifra(groovy, expressao), [], expressao);
+  }
+  assert.deepEqual(ocorrenciasDaCifra('', '"R$ "'), []);
+  assert.deepEqual(ocorrenciasDaCifra('language="java" ', '"R$ "'), []);
+});
+
 test('sonda JR 4.0.0: conversões carregam, casos de erro falham e casos sem erro compilam', (contexto) => {
   if (!sondaDisponivel()) {
     contexto.skip(MOTIVO_SEM_SONDA);

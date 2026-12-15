@@ -1,7 +1,11 @@
 // Editor de expressões (card 14, DESENHO.md 3): o que não depende da tela. Parâmetros, campos e variáveis do dataset
 // do contexto, trechos prontos e a verificação leve, que só lê o texto: a expressão nunca é executada no cliente.
 
-import { sintaxePosteriorAoJava15 } from './compatibilidade.js';
+import {
+  MENSAGEM_DE_CIFRA_SOLTA,
+  sintaxePosteriorAoJava15,
+  temCifraSoltaEmGString,
+} from './compatibilidade.js';
 import { datasetDoContexto, definicoesDoDataset } from './dados.js';
 
 const CLASSE_DE_TUDO = 'java.lang.Object';
@@ -108,6 +112,7 @@ export function verificarExpressao(texto, { java, definicoes, classe = null }) {
     ...(java ? sintaxePosteriorAoJava15(texto) : []).map(
       (nome) => `Usa ${nome}, que o compilador do servidor (Java 1.5) recusa.`,
     ),
+    ...(!java && temCifraSoltaEmGString(texto) ? [MENSAGEM_DE_CIFRA_SOLTA] : []),
     ...verificarClasse(texto, definicoes, classe),
   ];
 }

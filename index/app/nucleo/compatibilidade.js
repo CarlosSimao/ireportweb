@@ -245,6 +245,7 @@ export const regras = [
   { id: 'referencia-inexistente', severidade: 'erro', verificar: referenciasInexistentes },
   { id: 'java-posterior-ao-1.5', severidade: 'aviso', verificar: verificarSintaxeJava },
   { id: 'class-ausente-java', severidade: 'erro', verificar: verificarClassAusenteEmJava },
+  { id: 'cifra-em-gstring-groovy', severidade: 'erro', verificar: verificarCifraEmGString },
   { id: 'class-ausente', severidade: 'aviso', verificar: verificarClassAusenteEmGroovy },
   { id: 'y-negativo', severidade: 'aviso', verificar: verificarYNegativo },
   { id: 'imagem-com-caminho-local', severidade: 'aviso', verificar: verificarImagensLocais },
@@ -431,6 +432,35 @@ export function sintaxePosteriorAoJava15(expressao) {
   return SINTAXE_POSTERIOR_AO_JAVA_15.filter(({ padrao }) => padrao.test(codigo)).map(
     ({ nome }) => nome,
   );
+}
+
+// Em Groovy, "..." é GString: um $ que não abre ${} nem identificador não compila ("illegal string body character
+// after dollar sign"). Aspas simples e comentários não interpolam e são pulados; \$ é o escape.
+const CIFRA_SOLTA_NA_GSTRING = /\\.|\$(?![{A-Za-z_])/g;
+
+export function temCifraSoltaEmGString(expressao) {
+  return (expressao.match(LITERAIS_E_COMENTARIOS) ?? []).some(
+    (trecho) =>
+      trecho.startsWith('"') &&
+      (trecho.match(CIFRA_SOLTA_NA_GSTRING) ?? []).some((achado) => achado === '$'),
+  );
+}
+
+export const MENSAGEM_DE_CIFRA_SOLTA =
+  'Em Groovy, "$" solto dentro de aspas duplas não compila. Escape com \\$ ("R\\$ ") ou use aspas simples (\'R$ \').';
+
+function verificarCifraEmGString(doc) {
+  if (!ehRelatorioGroovy(doc)) return [];
+  return expressoes(doc)
+    .filter((no) => temCifraSoltaEmGString(no.textContent))
+    .map((no) => ({
+      no,
+      mensagem: `${no.localName}: ${MENSAGEM_DE_CIFRA_SOLTA}`,
+    }));
+}
+
+export function ehRelatorioGroovy(doc) {
+  return (doc.documentElement.getAttribute('language') || '').toLowerCase() === 'groovy';
 }
 
 // Em Java, o cast para String não compila ("Cannot cast from BigDecimal to String"); provado na sonda.
