@@ -80,7 +80,8 @@ Para atualizar para uma versão nova, envie o zip novo **no mesmo componente**, 
 
 ## Requisitos e limites
 
-- **Navegador:** Chrome, Edge, Firefox ou Safari atualizados.
+- **Navegador:** Chrome, Edge, Firefox ou Safari atualizados. Em janelas com menos de 800 px de largura o editor
+  avisa que a área é pequena; recolha o menu do Sankhya para ganhar espaço.
 - **Quem pode usar:** qualquer usuário que entra no Sankhya consegue abrir e editar. Para **abrir e salvar no Sankhya**,
   o usuário precisa de acesso à tela **Relatórios Formatados**; para **gerar o PDF**, da permissão de incluir ou alterar
   nessa tela.
@@ -118,24 +119,18 @@ Sim, com os dados do Sankhya e as permissões do usuário que está usando o edi
 Provavelmente não. Ao abrir o editor de novo, ele oferece **Recuperar rascunho** (rascunhos ficam guardados por 7
 dias, no navegador onde foram feitos).
 
-## Para desenvolvedores
+**O preview diz que o relatório "não gerou páginas". O que é isso?**
+A consulta (SQL) do relatório não trouxe nenhuma linha com os parâmetros informados. Confira os filtros da aba
+**Preview** e se existem dados para o período escolhido.
 
-O editor é JavaScript puro, sem etapa de build, com um backend Java dentro do `index/index.jsp`. O desenho completo está
-em [`docs/DESENHO.md`](docs/DESENHO.md) e a referência técnica (uso detalhado, implantação, segurança), em
-[`docs/GUIA-TECNICO.md`](docs/GUIA-TECNICO.md).
+**Aparecem muitos avisos de "fonte fora do servidor". É grave?**
+Não. Significa que a fonte usada no relatório (por exemplo, Arial) não está instalada no servidor do Sankhya, e no PDF
+ela é trocada por outra parecida. O relatório continua funcionando; o aviso só serve para você saber que a aparência do
+PDF pode mudar um pouco.
 
-```sh
-npm install          # Node 22.18 ou mais novo
-npm run dev          # servidor local com dublês do Sankhya em http://localhost:8765/
-npm test             # suíte completa
-npm run empacotar    # gera o iReportWeb.zip
-```
-
-Os testes que carregam e compilam os relatórios no JasperReports 4.0.0 real usam as variáveis `JAVA` (pasta de um JDK
-1.8) e `IRW_JR_LIB` (pasta com os jars do JasperReports 4.0.0 e dependências do servidor); os que rodam o Java do
-`index.jsp` usam também `IRW_SERVLET_API` e `IRW_XERCES` (jars da servlet API 4.0 e do Xerces 2.12). Sem elas, esses
-testes são ignorados com aviso. A suíte no navegador usa o Chrome instalado (ou o indicado
-em `IRW_CHROME`).
+**O Sankhya não compila o meu relatório por causa do `R$` numa fórmula. O que fazer?**
+Em relatórios com a linguagem **Groovy**, um texto entre aspas duplas com um `$` solto, como `"R$ "`, não compila. O
+editor avisa antes de você ir ao servidor. Escreva `"R\$ "` ou use aspas simples (`'R$ '`).
 
 ## Licença
 
