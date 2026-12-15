@@ -465,9 +465,17 @@ export function criarLayout(raiz) {
         fechar,
       ]);
       fechar.addEventListener('click', () => aviso.remove());
+      // O aviso pertence ao documento atual no momento em que surge; fechar o documento o descarta.
+      const idDoDocumento = layout.idDoDocumentoAtual?.();
+      if (idDoDocumento) aviso.dataset.documento = idDoDocumento;
       avisos.append(aviso);
     },
     limparAvisos: () => avisos.replaceChildren(),
+    descartarAvisosDe(idDoDocumento) {
+      for (const aviso of avisos.querySelectorAll('.aviso')) {
+        if (aviso.dataset.documento === idDoDocumento) aviso.remove();
+      }
+    },
   };
 
   // Abre a lateral (ou a gaveta, em tela estreita) para quem precisa focar um campo dela.

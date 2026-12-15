@@ -434,7 +434,10 @@ function ligarEventos(abas) {
     abas.idComPendencia = evento.detail.id;
     desenhar(abas);
   });
+  abas.layout.idDoDocumentoAtual = () => documentos.atual()?.id;
   documentos.aoMudar((evento) => {
+    if (evento.tipo === 'fechar') abas.layout.descartarAvisosDe(evento.documento.id);
+    if (!documentos.lista().length) abas.layout.limparAvisos();
     guardarAoSair(abas, evento);
     desenhar(abas);
   });

@@ -24,6 +24,8 @@
 .arvore-item:focus-visible > .arvore-linha {
   outline: 2px solid var(--destaque);
   outline-offset: -2px;
+  /* Reforço: o anel por box-shadow não depende de outline (cortado ou zerado por contêiner/tema). */
+  box-shadow: inset 0 0 0 2px var(--destaque);
 }
 
 .arvore-linha {

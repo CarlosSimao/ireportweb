@@ -94,6 +94,19 @@ function entradaDeTexto(valor, atributos = {}) {
   return entrada;
 }
 
+// O datalist filtra pelo valor atual: com "java.lang.String" preenchido só essa opção aparece. Ao focar, esvazia o campo
+// para listar todas; ao sair vazio, restaura o valor anterior.
+function mostrarTodasAsClasses(entrada) {
+  let anterior = entrada.value;
+  entrada.addEventListener('focus', () => {
+    anterior = entrada.value;
+    entrada.value = '';
+  });
+  entrada.addEventListener('blur', () => {
+    if (!entrada.value.trim()) entrada.value = anterior;
+  });
+}
+
 function listaDeClasses() {
   return elemento(
     'datalist',
@@ -136,6 +149,7 @@ export function criarCadastroDeDados({ canvas, layout }) {
   function dialogoDeNovo(dataset, tipo) {
     const nome = entradaDeTexto(nomeSugerido(dataset, tipo));
     const classe = entradaDeTexto('java.lang.String', { list: ID_DAS_CLASSES });
+    mostrarTodasAsClasses(classe);
     const doParametro = tipo === 'parameter' ? camposDoParametro(dataset, nome, classe) : null;
     const conteudo = [
       ...(doParametro ? [doParametro.predefinicoes] : []),

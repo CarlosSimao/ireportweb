@@ -125,7 +125,7 @@
   justify-content: flex-end;
   gap: 6px;
   font: 11px/16px var(--fonte-interface);
-  color: var(--texto-2);
+  color: var(--texto);
   white-space: nowrap;
   pointer-events: auto;
   cursor: default;
